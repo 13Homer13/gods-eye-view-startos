@@ -78,11 +78,14 @@ export const main = sdk.setupMain(async ({ effects }) => {
             HOST: serveHost,
             PORT: String(uiPort),
             ...(allowedHosts ? { GEV_ALLOWED_HOSTS: allowedHosts } : {}),
-            // This port is reachable only through the OS's gated TLS proxy,
-            // which strips client-supplied X-Forwarded-* headers and adds its
-            // own. patches/ makes the cost-bearing endpoints' same-site gate
-            // trust those headers; without it every browser POST to /api/*
-            // that spends API credit is refused as "proxied".
+            // Browsers reach this port through the OS's gated TLS proxy, which
+            // strips client-supplied X-Forwarded-* headers and adds its own.
+            // patches/ makes the cost-bearing endpoints' same-site gate trust
+            // those headers; without it every browser POST to /api/* that
+            // spends API credit is refused as "proxied". The proxy is not the
+            // only way in: the daemon binds every interface, so another
+            // service on the server can connect directly, skip the password
+            // gate, and send its own X-Forwarded-* headers.
             GEV_TRUSTED_PROXY: '1',
           },
         },
