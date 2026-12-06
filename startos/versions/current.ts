@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.3.0:1',
+  version: '0.3.0:2',
   releaseNotes: {
     en_US:
-      "Rebuilt with the latest StartOS SDK. The Web UI password gate now runs at the StartOS proxy, and health checks no longer use more memory the longer the service runs. God's Eye View itself is unchanged.",
+      "The Web UI is now locked before you set a password: until you run Set Web UI Password, the StartOS proxy refuses every request instead of letting anyone in. Nothing changes once a password is set. God's Eye View itself is unchanged.",
     es_ES:
-      "Recompilado con el SDK de StartOS más reciente. La contraseña de la interfaz web ahora se aplica en el proxy de StartOS, y las comprobaciones de estado ya no usan más memoria con el tiempo. God's Eye View no cambia.",
+      "La interfaz web ahora está bloqueada antes de que establezcas una contraseña: hasta que ejecutes Establecer contraseña de la interfaz web, el proxy de StartOS rechaza todas las solicitudes en lugar de dejar pasar a cualquiera. Nada cambia una vez establecida la contraseña. God's Eye View en sí no cambia.",
     de_DE:
-      "Mit dem neuesten StartOS-SDK neu gebaut. Das Passwort der Weboberfläche wird jetzt am StartOS-Proxy geprüft, und Integritätsprüfungen belegen mit der Laufzeit nicht mehr Speicher. God's Eye View selbst bleibt unverändert.",
+      "Die Weboberfläche ist jetzt gesperrt, bevor ein Passwort gesetzt ist: Bis du Passwort der Weboberfläche festlegen ausführst, weist der StartOS-Proxy jede Anfrage ab, statt jeden hereinzulassen. Sobald ein Passwort gesetzt ist, ändert sich nichts. God's Eye View selbst ist unverändert.",
     pl_PL:
-      "Zbudowano ponownie z najnowszym SDK StartOS. Hasło interfejsu WWW jest teraz sprawdzane na proxy StartOS, a sprawdzanie stanu nie zużywa coraz więcej pamięci. Sam God's Eye View się nie zmienia.",
+      "Interfejs WWW jest teraz zablokowany, zanim ustawisz hasło: dopóki nie uruchomisz akcji Ustaw hasło interfejsu webowego, proxy StartOS odrzuca każde żądanie zamiast wpuszczać każdego. Po ustawieniu hasła nic się nie zmienia. Sam God's Eye View się nie zmienia.",
     fr_FR:
-      "Reconstruit avec le dernier SDK StartOS. Le mot de passe de l'interface web est désormais appliqué au proxy StartOS, et les contrôles de santé n'utilisent plus davantage de mémoire au fil du temps. God's Eye View lui-même ne change pas.",
+      "L'interface web est désormais verrouillée avant que vous définissiez un mot de passe : tant que vous n'avez pas lancé Définir le mot de passe de l'interface web, le proxy StartOS refuse toutes les requêtes au lieu de laisser entrer n'importe qui. Rien ne change une fois le mot de passe défini. God's Eye View lui-même ne change pas.",
   },
   migrations: {
     up: async ({ effects }) => {},
