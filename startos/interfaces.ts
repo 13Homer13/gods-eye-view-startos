@@ -6,20 +6,19 @@ import { mainHostId, uiInterfaceId, uiPort, uiUsername } from './utils'
 export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
   // Upstream has no login, and the same origin serves the /api/* proxies that
   // spend the user's metered API credit, so the OS proxy gates the port.
+  // With no password the credential list is empty, which refuses everyone.
   const password = await store.read((s) => s.uiPassword).const(effects)
 
   const uiMulti = sdk.MultiHost.of(effects, mainHostId)
   const uiOrigin = await uiMulti.bindPort(uiPort, {
     protocol: 'http',
-    proxy: password
-      ? {
-          auth: {
-            type: 'basic',
-            credentials: [{ username: uiUsername, password }],
-            realm: null,
-          },
-        }
-      : undefined,
+    proxy: {
+      auth: {
+        type: 'basic',
+        credentials: password ? [{ username: uiUsername, password }] : [],
+        realm: null,
+      },
+    },
   })
 
   const ui = sdk.createInterface(effects, {
